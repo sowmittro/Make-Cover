@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cover Page Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= FORM ================= -->
+
+    <div class="form">
+
+        <h1>Cover Page Generator</h1>
+
+        <label>Report Type</label>
+        <select id="type">
+            <option>Lab Report</option>
+            <option>Assignment</option>
+            <option>Project Report</option>
+            <option>Presentation</option>
+        </select>
+
+        <label>Report Number</label>
+        <input id="reportNo" value="00">
+
+        <label>Course Title</label>
+        <input id="courseTitle"
+               value="Digital Logic Design">
+
+        <label>Course Code</label>
+        <input id="courseCode"
+               value="CSE-000">
+
+
+        <h3>Submitted To</h3>
+
+        <label>Faculty Name</label>
+        <input id="facultyName"
+               value="Cristiano Ronaldo">
+
+        <label>Designation</label>
+        <input id="designation"
+               value="Senior Lecturer">
+
+        <label>Faculty Department</label>
+        <input id="facultyDept"
+               value="Department of Electrical & Electronic Engineering">
+
+        <label>University / Location</label>
+        <input id="facultyUniversity"
+               value="Metropolitan University, Sylhet">
+
+
+        <h3>Submitted By</h3>
+
+        <label>Student Name</label>
+        <input id="studentName"
+               value="Cristiano Ronaldo">
+
+        <label>Student ID</label>
+        <input id="studentId"
+               value="252-115-000">
+
+        <label>Batch</label>
+        <input id="batch"
+               value="63rd (C)">
+
+        <label>Student Department</label>
+        <input id="studentDept"
+               value="Department of Computer Science & Engineering">
+
+        <label>Student University</label>
+        <input id="studentUniversity"
+               value="Metropolitan University, Sylhet">
+
+        <label>Submission Date</label>
+        <input type="date" id="date" value="2026-07-13">
+
+
+        <div class="buttons">
+
+            <button onclick="downloadJPG()">
+                Download JPG
+            </button>
+
+            <button onclick="downloadPDF()">
+                Download PDF
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TEMPLATE ================= -->
+
+    <div class="preview-area">
+
+        <div id="cover">
+
+            <!-- ORIGINAL TEMPLATE IMAGE -->
+            <img src="template.png" class="template">
+
+
+            <!-- EDITABLE TEXT -->
+
+            <div id="pType" class="report-type">
+                Lab Report-06
+            </div>
+
+
+            <div id="pCourseTitle" class="course-title">
+                <b>Course Title:</b>
+                Digital Logic Design
+            </div>
+
+
+            <div id="pCourseCode" class="course-code">
+                <b>Course Code:</b>
+                CSE-212
+            </div>
+
+
+            <div class="submitted-to">
+
+                <div class="heading">
+                    Submitted to
+                </div>
+
+                <div id="pFacultyName">
+                    Cristiano Ronaldo
+                </div>
+
+                <div id="pDesignation">
+                    Senior Lecturer
+                </div>
+
+                <div id="pFacultyDept">
+                    Department of Electrical & Electronic Engineering
+                </div>
+
+                <div id="pFacultyUniversity">
+                    Metropolitan University, Sylhet
+                </div>
+
+            </div>
+
+
+            <div class="submitted-by">
+
+                <div class="heading">
+                    Submitted by
+                </div>
+
+                <div id="pStudentName">
+                    Cristiano Ronaldo
+                </div>
+
+                <div>
+                    ID:
+                    <span id="pStudentId">
+                        252-115-000
+                    </span>
+                </div>
+
+                <div>
+                    Batch:
+                    <span id="pBatch">
+                        63rd (C)
+                    </span>
+                </div>
+
+                <div id="pStudentDept">
+                    Department of Computer Science & Engineering
+                </div>
+
+                <div id="pStudentUniversity">
+                    Metropolitan University, Sylhet
+                </div>
+
+            </div>
+
+
+            <div class="submission-date">
+
+                <b>Date of Submission:</b>
+
+                <span id="pDate">
+                    13/07/2026
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
