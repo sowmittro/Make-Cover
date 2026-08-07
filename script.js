@@ -122,19 +122,59 @@ function formatDate(date) {
 }
 
 
-/* ================= JPG ================= */
+/* ================= CAPTURE HELPER ================= */
 
-async function downloadJPG() {
+/*
+   On mobile, #coverScaler is shrunk down with a CSS transform
+   so it fits the screen. html2canvas can't be trusted to capture
+   a transformed element correctly, which is what was throwing the
+   text out of alignment in the downloaded JPG/PDF.
+
+   Fix: temporarily switch #coverScaler back to full, untransformed
+   size (scale = 1) right before capturing, then restore whatever
+   scale the screen needs afterwards.
+*/
+
+function captureCover() {
+
+    const scaler =
+        document.getElementById("coverScaler");
 
     const cover =
         document.getElementById("cover");
 
+    // Remember current (possibly shrunk) state
+    const prevTransform = scaler.style.transform;
+    const prevWidth = scaler.style.width;
+    const prevHeight = scaler.style.height;
+
+    // Reset to true, full-resolution size
+    scaler.style.transform = "scale(1)";
+    scaler.style.width = COVER_WIDTH + "px";
+    scaler.style.height = COVER_HEIGHT + "px";
+
+    return html2canvas(cover, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff"
+    }).then(canvas => {
+
+        // Restore the mobile-friendly scale
+        scaler.style.transform = prevTransform;
+        scaler.style.width = prevWidth;
+        scaler.style.height = prevHeight;
+
+        return canvas;
+    });
+}
+
+
+/* ================= JPG ================= */
+
+async function downloadJPG() {
+
     const canvas =
-        await html2canvas(cover, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#ffffff"
-        });
+        await captureCover();
 
     const link =
         document.createElement("a");
@@ -153,15 +193,8 @@ async function downloadJPG() {
 
 async function downloadPDF() {
 
-    const cover =
-        document.getElementById("cover");
-
     const canvas =
-        await html2canvas(cover, {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "#ffffff"
-        });
+        await captureCover();
 
     const image =
         canvas.toDataURL("image/jpeg", 1.0);
