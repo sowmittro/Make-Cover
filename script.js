@@ -103,9 +103,32 @@ function getValue(id) {
 
 /* ================= DATE ================= */
 
+function getTodayInputValue() {
+
+    const now = new Date();
+
+    const year =
+        now.getFullYear();
+
+    const month =
+        String(now.getMonth() + 1).padStart(2, "0");
+
+    const day =
+        String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
 function formatDate(date) {
 
     if (!date) return "";
+
+    const parts = date.split("-");
+    if (parts.length === 3) {
+        const [year, month, day] = parts;
+        return `${day}/${month}/${year}`;
+    }
 
     const d = new Date(date);
 
@@ -260,5 +283,6 @@ window.addEventListener("orientationchange", scaleCover);
 
 /* Initial */
 
+document.getElementById("date").value = getTodayInputValue();
 updatePreview();
 scaleCover();
